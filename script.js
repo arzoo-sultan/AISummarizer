@@ -37,7 +37,7 @@ function renderBullets(text) {
 
 btn.addEventListener('click', async () => {
     if (!API_KEY) {
-        aiSummarize.textContent = 'Add your own key... AI API Key';
+        aiSummarize.textContent = 'Add your Gemini API key in script.js to enable summaries.';
         aiSummarize.classList.add('placeholder');
         return;
     }
