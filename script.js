@@ -1,12 +1,50 @@
 const btn = document.getElementById('summarizeBtn');
 const description = document.getElementById('product-desc');
 const aiSummarize = document.getElementById('ai-summary');
+const eq = document.getElementById('eq');
 
-// ⚠️ Only for learning/demo
+// ⚠️ Only for learning/demo — do not ship an API key in client-side code.
 const API_KEY = "";
 
+function setLoading(isLoading) {
+    btn.disabled = isLoading;
+    eq.classList.toggle('is-active', isLoading);
+}
+
+function renderBullets(text) {
+    const lines = text
+        .split('\n')
+        .map(line => line.replace(/^[\s•*-]+/, '').trim())
+        .filter(Boolean);
+
+    if (lines.length === 0) {
+        aiSummarize.textContent = text;
+        aiSummarize.classList.remove('placeholder');
+        return;
+    }
+
+    const list = document.createElement('ul');
+    lines.forEach(line => {
+        const item = document.createElement('li');
+        item.textContent = line;
+        list.appendChild(item);
+    });
+
+    aiSummarize.innerHTML = '';
+    aiSummarize.classList.remove('placeholder');
+    aiSummarize.appendChild(list);
+}
+
 btn.addEventListener('click', async () => {
-    aiSummarize.innerText = "Summarizing...";
+    if (!API_KEY) {
+        aiSummarize.textContent = 'Add your own key... AI API Key';
+        aiSummarize.classList.add('placeholder');
+        return;
+    }
+
+    setLoading(true);
+    aiSummarize.classList.remove('placeholder');
+    aiSummarize.textContent = 'Reading the description…';
 
     try {
         const response = await fetch(
@@ -25,9 +63,8 @@ btn.addEventListener('click', async () => {
                                     - Each bullet must be max 10 words
                                     - No explanations, no extra text
                                     - No headings
-                                       - No repetition
+                                    - No repetition
                                     - Focus only on key benefits
-                
 
                                     ${description.innerText}`
                                 }
@@ -44,11 +81,13 @@ btn.addEventListener('click', async () => {
             data.candidates?.[0]?.content?.parts?.[0]?.text ||
             "No summary generated.";
 
-        // Show nicely formatted output
-        aiSummarize.innerHTML = result.replace(/\n/g, "<br>");
+        renderBullets(result);
 
     } catch (error) {
         console.error(error);
-        aiSummarize.innerText = "An error occurred while summarizing. Please try again.";
+        aiSummarize.textContent = "Couldn't generate a summary. Try again.";
+        aiSummarize.classList.remove('placeholder');
+    } finally {
+        setLoading(false);
     }
 });

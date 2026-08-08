@@ -3,31 +3,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Bluetooth Wireless Headphones — C104</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Product Page</h1>
+
+    <header class="page-head">
+        <div>
+            <p class="eyebrow">Product / Audio</p>
+            <h1>Bluetooth Wireless Headphones</h1>
+        </div>
+        <p class="catalog-ref">C&nbsp;104</p>
+    </header>
+
     <div id="container">
-        <div id="product" class="product">
-            <img src="image.png" alt="headphone-image">
-        </div>
-        <div id="description" class="product">
-            <h2>Product Description</h2>
-           <div>
-            <p id="product-desc">he Multifunctional headphone combines the Bluetooth, Card MP3 player and FM Radio function, and supports hands-free function. With this product, you greatly enjoy the wonderful wireless music, listen to FM radio, and it also can be worked as a MP3 Player because it supports Memory card (MicroSD / TF card). Moreover, dont worry, if your music players (Such as, MP3 / MP4, etc) have no Bluetooth function, you can connect the music players to the headset via the included 3.5mm audio cable to enjoy your favorite music.
 
-
-</p>
-           </div> 
-        </div>
-        <div id="aiSummarize" class="product">
-            <button id="summarizeBtn">Summarize</button>
-            <div>
-                <p id="ai-summary">Summary Here</p>
+        <div id="product" class="panel">
+            <img src="image.png" alt="Bluetooth Wireless Headphones C104, folded on a table with four detail shots showing the controls, hinge, and card slot">
+            <div class="spec-strip">
+                <span class="spec-chip">Bluetooth</span>
+                <span class="spec-chip">TF card</span>
+                <span class="spec-chip">FM radio</span>
+                <span class="spec-chip">Mic</span>
+                <span class="spec-chip">3.5mm wired</span>
+                <span class="spec-chip">Foldable</span>
             </div>
         </div>
+
+        <div class="right-col">
+
+            <div id="description" class="panel">
+                <h2>Description</h2>
+                <p id="product-desc">The multifunctional headphone combines Bluetooth, a card MP3 player, and FM radio, and supports hands-free calling. Enjoy wireless music, listen to FM radio, or use it as an MP3 player with a memory card (MicroSD / TF card). If your music player has no Bluetooth function, connect it to the headset with the included 3.5mm audio cable to keep listening.</p>
+            </div>
+
+            <div id="aiSummarize" class="panel">
+                <div class="ai-head">
+                    <h2>Quick read</h2>
+                    <span class="ai-badge">AI generated</span>
+                </div>
+                <div class="ai-body">
+                    <button id="summarizeBtn">Summarize</button>
+                    <div class="eq" id="eq" aria-hidden="true">
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <div class="ai-output">
+                        <p id="ai-summary" class="placeholder">Get the key points in four bullets or fewer.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
     </div>
-</body>
+
 <script src="script.js"></script>
+</body>
 </html>
